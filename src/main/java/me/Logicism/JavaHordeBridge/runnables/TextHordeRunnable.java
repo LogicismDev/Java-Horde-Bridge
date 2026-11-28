@@ -99,6 +99,7 @@ public class TextHordeRunnable implements Runnable {
     private final String[] chatFeatures;
     private final String[] imageTransports;
     private final int threads;
+    private final boolean nsfw;
 
     private boolean isRunning = true;
     private int failedRequestsCount = 0;
@@ -165,7 +166,7 @@ public class TextHordeRunnable implements Runnable {
         }
     }
 
-    public TextHordeRunnable(HordeBridge bridge, int threadID, String kaiURL, String kaiName, String apiKey, String clusterURL, String backupClusterURL, String[] priorityUsernames, boolean enableChatCompletions, boolean enablePromptJobs, boolean disableKoboldClientVerifier, String model, int maxTokens, int maxTokenLength, String[] chatFeatures, String[] imageTransports, int threads) {
+    public TextHordeRunnable(HordeBridge bridge, int threadID, String kaiURL, String kaiName, String apiKey, String clusterURL, String backupClusterURL, String[] priorityUsernames, boolean enableChatCompletions, boolean enablePromptJobs, boolean disableKoboldClientVerifier, String model, int maxTokens, int maxTokenLength, String[] chatFeatures, String[] imageTransports, int threads, boolean nsfw) {
         this.bridge = bridge;
         this.threadID = threadID;
         this.kaiURL = kaiURL;
@@ -183,6 +184,7 @@ public class TextHordeRunnable implements Runnable {
         this.chatFeatures = chatFeatures;
         this.imageTransports = imageTransports;
         this.threads = threads;
+        this.nsfw = nsfw;
     }
 
     @Override
@@ -203,7 +205,7 @@ public class TextHordeRunnable implements Runnable {
                 if (clientData == null && lastValidated == null || System.currentTimeMillis() - lastValidated >= 30000) {
                     try {
                         bridge.getLogger().debug((threads > 1 ? "[Thread " + threadID + "] " : "") + "Retrieving OpenAI Worker Settings...");
-                        clientData = bridge.getGenerator().validateOpenAIClient(kaiName, priorityUsernames, enableChatCompletions, enablePromptJobs, model, maxTokens, maxTokenLength, chatFeatures, imageTransports, threads);
+                        clientData = bridge.getGenerator().validateOpenAIClient(kaiName, priorityUsernames, enableChatCompletions, enablePromptJobs, model, maxTokens, maxTokenLength, chatFeatures, imageTransports, threads, nsfw);
                         lastValidated = System.currentTimeMillis();
 
                         failedRequestsCount = 0;
@@ -330,7 +332,7 @@ public class TextHordeRunnable implements Runnable {
                 if (clientData == null && lastValidated == null || System.currentTimeMillis() - lastValidated >= 30000) {
                     try {
                         bridge.getLogger().debug((threads > 1 ? "[Thread " + threadID + "] " : "") + "Retrieving KoboldAI Worker Settings...");
-                        clientData = bridge.getGenerator().validateClient(kaiName, priorityUsernames, enableChatCompletions, enablePromptJobs, chatFeatures, imageTransports);
+                        clientData = bridge.getGenerator().validateClient(kaiName, priorityUsernames, enableChatCompletions, enablePromptJobs, chatFeatures, imageTransports, nsfw);
                         lastValidated = System.currentTimeMillis();
 
                         failedRequestsCount = 0;

@@ -45,6 +45,7 @@ public class HordeBridge {
     private static int maxTokenLength = 2048;
     private static String[] chatFeatures = new String[0];
     private static String[] imageTransports = new String[0];
+    private static boolean nsfw = false;
 
     private static int BRIDGE_PROCS = 1;
 
@@ -110,7 +111,7 @@ public class HordeBridge {
             ExecutorService service = Executors.newFixedThreadPool(BRIDGE_PROCS);
             if (workerType.equals("text")) {
                 for (int i = 1; i <= BRIDGE_PROCS; i++) {
-                    service.execute(new TextHordeRunnable(INSTANCE, i, kaiURL, kaiName, kaiAPIKey, clusterURL, backupClusterURL, priorityUsernames, enableChatCompletions, enablePromptJobs, disableKoboldClientVerifier, model, maxTokens, maxTokenLength, chatFeatures, imageTransports, BRIDGE_PROCS));
+                    service.execute(new TextHordeRunnable(INSTANCE, i, kaiURL, kaiName, kaiAPIKey, clusterURL, backupClusterURL, priorityUsernames, enableChatCompletions, enablePromptJobs, disableKoboldClientVerifier, model, maxTokens, maxTokenLength, chatFeatures, imageTransports, BRIDGE_PROCS, nsfw));
                 }
             } else if (workerType.equals("interrogation")) {
                 service.execute(new InterrogationHordeRunnable(INSTANCE, kaiURL, kaiName, kaiAPIKey, clusterURL, backupClusterURL, priorityUsernames, forms));
@@ -215,6 +216,7 @@ public class HordeBridge {
                 maxTokenLength = config.getMaxTokenLength();
                 chatFeatures = config.getChatFeatures().toArray(new String[0]);
                 imageTransports = config.getImageTransports().toArray(new String[0]);
+                nsfw = config.isNsfw();
             } catch (IOException e) {
                 logger.error("Couldn't load configuration! " + e.getMessage() + " Stopping Java Horde Bridge");
                 System.exit(0);

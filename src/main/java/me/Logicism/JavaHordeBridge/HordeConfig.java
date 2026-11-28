@@ -38,6 +38,8 @@ public class HordeConfig {
 
     private int threads;
 
+    private boolean nsfw;
+
     public String getWorkerName() {
         return workerName;
     }
@@ -104,5 +106,9 @@ public class HordeConfig {
 
     public int getThreads() {
         return threads;
+    }
+
+    public boolean isNsfw() {
+        return nsfw;
     }
 }
