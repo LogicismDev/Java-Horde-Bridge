@@ -85,5 +85,10 @@ imageTransports:
   - url
   - base64
 
+# Whether this worker accepts NSFW generations.
+# Set to false to declare NSFW-free to the Horde cluster, so NSFW jobs
+# are not routed to this bridge. Default is false (NSFW-free).
+nsfw: false
+
 # The number of threads to enable for the text worker. For interrogation, this is only set to 1 by default.
 threads: 1
